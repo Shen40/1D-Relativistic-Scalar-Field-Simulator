@@ -1,5 +1,12 @@
 # Joint Evolution of a Massive Scalar Field and its N-singularities
-## In the simulator, there are 4 simulation instances:
+## These simulations follow the Finite Difference Method to numerically approximate the evolution of the scalar field and its singularities. 
+
+Using the general formula:
+
+$u_i^{n+1} = 2u_i^n-u_i^{n-1}+C^2(u_{i+1}^n-2u_i^n+u_{i+1}^n)$
+
+    
+### In the repository, there are 4 simulation instances:
 
 
 wave_with_kick.py - Single particle case and incoming radiation
