@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation 
 from scipy.special import j1
 
-# --- Parameters ---
+# Params
 L = 40
 T = 20
 nx = 4001      
@@ -21,7 +21,7 @@ sigma_src = 0.2
 x = np.linspace(-L, L, nx)
 t_arr = np.linspace(0, T, nt)
 
-# Setting up dynamic Arrays 
+# Set up
 z1_arr = np.zeros(nt)  
 zd1_arr = np.zeros(nt) 
 p1_arr = np.zeros(nt)  
@@ -76,7 +76,7 @@ def calculate_force(n, t_current, z_cur, zd_cur, z_hist, zd_hist, u_field, a):
     
     return f_total
 
-# --- Field Initialization ---
+# Field set up
 u_prev, u_curr, u_next = np.zeros(nx), np.zeros(nx), np.zeros(nx)
 
 U0_1 = (a1 / (2 * mu)) * np.exp(-mu * np.abs(x - z1_arr[0])) 
@@ -88,7 +88,7 @@ frame_step = max(1, nt // 200)
 history_u = [u_curr.copy()]
 times_anim = [0.0]
 
-# --- THE MAIN LOOP ---
+# main simulation loop
 print("Simulating... Started from defined trajectories, updating dynamically.")
 for n in range(nt - 1): 
     
@@ -112,7 +112,7 @@ for n in range(nt - 1):
     forces1[n] = calculate_force(n, t_arr[n+1], z1_arr[n], zd1_arr[n], z1_arr, zd1_arr, u_next, a1)
     forces2[n] = calculate_force(n, t_arr[n+1], z2_arr[n], zd2_arr[n], z2_arr, zd2_arr, u_next, a2)
 
-    # Dynamically update Z for the next step (n+1)
+    # update positions
     p1_arr[n+1] = p1_arr[n] + dt * forces1[n]
     p_over_m1 = p1_arr[n+1] / m
     zd1_arr[n+1] = p_over_m1 / np.sqrt(np.maximum(0.0, 1.0 + p_over_m1**2))
@@ -123,7 +123,7 @@ for n in range(nt - 1):
     zd2_arr[n+1] = p_over_m2 / np.sqrt(np.maximum(0.0, 1.0 + p_over_m2**2))
     z2_arr[n+1] = z2_arr[n] + dt * zd2_arr[n+1]
 
-    # --- NEW: Early Stop Condition (Before Crossing Paths) ---
+    # Stop before charges collide
     if z1_arr[n+1] >= z2_arr[n+1]:
         print(f"\n[Early Stop] Particles are about to cross paths at t = {t_arr[n+1]:.2f}.")
         u_prev[:], u_curr[:] = u_curr[:], u_next[:]  # Keep field state aligned
@@ -132,7 +132,7 @@ for n in range(nt - 1):
             history_u.append(u_curr.copy())
             times_anim.append(t_arr[n+1])
             
-        # Truncate arrays to clean up remaining unused zero slots
+        # clean up 
         t_arr = t_arr[:n+2]
         z1_arr = z1_arr[:n+2]
         zd1_arr = zd1_arr[:n+2]
@@ -153,9 +153,8 @@ forces1[-1] = calculate_force(nt-1, t_arr[-1], z1_arr[-1], zd1_arr[-1], z1_arr, 
 forces2[-1] = calculate_force(nt-1, t_arr[-1], z2_arr[-1], zd2_arr[-1], z2_arr, zd2_arr, u_curr, a2)
 print("Simulation complete.")
 
-# --- Static Plots ---
-# fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
-fig, (ax1) = plt.subplots(1, figsize=(12, 5))
+# Ploting
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
 ax1.plot(z1_arr, t_arr, color='red', lw=2, label='Particle 1 (Greater Positive Charge)')
 ax1.plot(z2_arr, t_arr, color='red', linestyle=':', linewidth=2, label='Particle 2 (Positive Charge)')
@@ -165,18 +164,18 @@ ax1.set_title('Different Magnitude Charge Trajectories')
 ax1.legend()
 ax1.grid(True, linestyle='--', alpha=0.7)
 
-# ax2.plot(np.abs(z1_arr-z2_arr), forces1, color='green', lw=2, label='Distance v.s Force')
-# ax2.set_xlabel('Distance')
-# ax2.set_ylabel('Force $f(x^0, z, \\dot{z})$')
-# ax2.set_title('Calculated Force on Particles')
-# ax2.legend()
-# ax2.grid(True, linestyle='--', alpha=0.7)
+ax2.plot(np.abs(z1_arr-z2_arr), forces1, color='green', lw=2, label='Distance v.s Force')
+ax2.set_xlabel('Distance')
+ax2.set_ylabel('Force $f(x^0, z, \\dot{z})$')
+ax2.set_title('Calculated Force on Particles')
+ax2.legend()
+ax2.grid(True, linestyle='--', alpha=0.7)
 
 plt.tight_layout()
 plt.savefig('2particle_trajectory_converge_differentMag.png', dpi=300)
 plt.show()
 
-# --- Animation Block ---
+# Animnation
 fig_ani, ax_ani = plt.subplots(figsize=(10, 6))
 ax_ani.set_xlim(-10, 10)
 ax_ani.set_ylim(-2.5, 2.5)   
@@ -217,15 +216,5 @@ def animate(i):
     return line, marker1, marker2, time_text
 
 ani = FuncAnimation(fig_ani, animate, frames=len(history_u), init_func=init, blit=True, interval=60)
-
-# --- NEW: Function & Call to Save GIF ---
-def save_simulation_gif(animation, filename="interacting_charges.gif", fps=20):
-    print(f"Saving animation to {filename} using Pillow... Please wait.")
-    animation.save(filename, writer='pillow', fps=fps)
-    print("GIF successfully saved!")
-
-# Call the save function before displaying the interactive window
-# save_simulation_gif(ani, filename="charges_diverging.gif", fps=25)
-
 plt.tight_layout()
 plt.show()
