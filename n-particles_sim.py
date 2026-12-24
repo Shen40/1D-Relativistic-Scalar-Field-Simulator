@@ -130,7 +130,7 @@ for n in range(nt-1):
         # Truncate arrays to clean up remaining unused zero slots
         t_arr = t_arr[:n+2]
         z_arr = z_arr[:, :n+2]
-        z_darr = zd_arr[:, :n+2]
+        zd_arr = zd_arr[:, :n+2]
         f_arr = f_arr[:, :n+2]
         break
     
