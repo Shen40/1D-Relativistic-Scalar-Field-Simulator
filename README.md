@@ -85,7 +85,6 @@ This is semi-implicit (symplectic) Euler. The velocity update keeps $|\dot z| < 
 | [waveWithKick.py](waveWithKick.py) | One charge at rest, hit by a Gaussian radiation pulse coming from the right. Uses a dynamic mass $m_\text{eff} = m - a\,u(z)$. | Static plots (trajectory, force vs. position, dynamic mass) saved to `1particle_trajectory.png`, plus a field animation |
 | [waveSim_time_bar.py](waveSim_time_bar.py) | The same single-charge + pulse setup with constant mass, a larger domain and longer run | Interactive plot with a time slider for scrubbing through the field evolution |
 | [2Charges_noRad.py](2Charges_noRad.py) | Two charges ($a_1=-2$ at $x=-2$, $a_2=+2$ at $x=+2$) interacting through the field, with no incoming pulse. Stops early if the particles are about to cross. | Trajectories, plus piecewise power-law fits $z(t) \approx A\,(t-t_0)^p + c$ before, during and after the force peak |
-| [charge_vs_constant_force.py](charge_vs_constant_force.py) | Earlier version of the sweep ($a_2 = 1,\dots,10$). Fits $z_1(t) \approx \alpha t^2 + c$ by least squares, to compare with constant-force motion. | Computes the fit but prints and plots nothing yet |
 | [n-particles_sim.py](n-particles_sim.py) | `num_particles` (default 10) equal charges ($a=2$), evenly spaced on $[-L/2, L/2]$. Stops when any adjacent pair crosses. | Field animation with all particles marked |
 
 ### Single charge + radiation pulse (`waveWithKick.py`, `waveSim_time_bar.py`)
