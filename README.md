@@ -147,11 +147,3 @@ To save GIFs or snapshot PNGs, uncomment the marked blocks at the end of `waveWi
 
 ---
 
-## Known issues and caveats
-
-- **Arrays aren't reset in the parameter sweeps** (`experiment.py`, `charge_vs_constant_force.py`). When a run stops early, `t_arr` and `nt` are truncated. In `experiment.py` the shortened `t_arr` carries into the following runs. In `charge_vs_constant_force.py`, `t_arr` is rebuilt from the shorter `nt`, which changes the time step. Re-create `nt` and `t_arr` at the top of each loop iteration to keep the runs independent.
-- **Mislabeled plot axis.** In `experiment.py` the plot's y-axis says "Exponent 1", but it shows `coe2_arr`, the post-kick coefficient.
-- **Possible NaNs in `charge_vs_constant_force.py`.** The tail integral takes `np.sqrt` without clamping its argument to zero, unlike the other scripts.
-- **Truncation typo in `n-particles_sim.py`.** The early-stop branch assigns `z_darr` instead of `zd_arr`, so the velocity array isn't truncated.
-- **Last dynamic-mass sample in `waveWithKick.py`.** `dynamic_mass[-1]` is never set, so the mass plot drops to 0 at the final time.
-- **Smeared source.** Gradients at the particle depend on `sigma_src` and `dx`. Check that results converge as you refine both.
